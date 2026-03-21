@@ -42,5 +42,27 @@
         "status": "Announced",
         "date": "2026-03-21",
         "source": "https://www.oil-india.com/major-contracts-pos"
+    },
+    {
+        "company_name": "ONGC",
+        "project_name": "ONGC Joint Venture Companies sign shipbuilding contracts for two India...\nRead More",
+        "location": "India",
+        "state": "India",
+        "mineral_type": "Minerals",
+        "project_type": "Contract",
+        "status": "Announced",
+        "date": "2026-03-21",
+        "source": "https://www.ongcindia.com/web/eng/detail?assetEntry=80152484"
+    },
+    {
+        "company_name": "Oil India",
+        "project_name": "Notice for Contractors/Suppliers regarding Vivad Se Vishwas II (Contractual Disputes)",
+        "location": "India",
+        "state": "India",
+        "mineral_type": "Minerals",
+        "project_type": "Contract",
+        "status": "Announced",
+        "date": "2026-03-21",
+        "source": "https://www.oil-india.com/notice-contractorssuppliers-regarding-vivad-se-vishwas-ii-contractual-disputes"
     }
 ]

@@ -6,8 +6,7 @@ from typing import List
 from datetime import datetime
 
 class MstcCollector(BaseCollector):
-    # MSTC often lists auctions on its home page and live auction sections
-    # Using multiple URLs for broader coverage
+
     URLS = [
         "https://www.mstcindia.co.in/auctionhome/auction_home.jsp",
         "https://www.mstcecommerce.com/auctionhome/aucsearch/search.jsp"

@@ -40,6 +40,11 @@ An AI-powered discovery engine designed to automate the identification of new mi
     source venv/bin/activate
     ```
 
+        ```bash
+    python -m venv venv
+    venv\Scripts\Activate.ps1    
+    ```
+
 3.  **Install Dependencies**:
     ```bash
     pip install playwright beautifulsoup4 requests pydantic
@@ -75,6 +80,18 @@ Refined opportunities are saved in `opportunities.json` in the following strict 
   "source": "https://news.google.com/..."
 }
 ```
+
+## Web dashboard (Vite + React)
+
+The `web/` folder is a React + Vite UI with an industrial **landing page** (hero, glass nav, stats) and a **Latest intelligence** section that **fetches** repo-root `opportunities.json` and lists each **heading** (`project_name`) as a link to `source`.
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+`npm run build` runs `scripts/copy-opportunities.mjs` so `web/dist/opportunities.json` stays in sync with the repo root for `npm run preview`.
 
 ## 🚨 Control Step
 All opportunities are actively categorized with an actionable status (e.g., **"Announced"**, **"Approved"**, **"Tender Open"**) but ultimately serve as validated business leads. No automated sales actions are taken without manual verification in the CRM pipeline.
