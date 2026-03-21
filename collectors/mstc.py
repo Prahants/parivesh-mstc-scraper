@@ -41,8 +41,8 @@ class MstcCollector(BaseCollector):
                             project_name=title,
                             location="India",
                             state="All India", 
-                            mineral_type="Mining Resources",
-                            project_type="e-Auction",
+                            mineral_type="Minerals",
+                            project_type="Auction",
                             status="Pending Approval",
                             date=datetime.now().strftime("%Y-%m-%d"),
                             source=source_link

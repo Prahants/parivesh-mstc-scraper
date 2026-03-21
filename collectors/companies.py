@@ -14,6 +14,11 @@ class CompanyCollector(BaseCollector):
         "Hindustan Zinc": "https://www.hzlindia.com/media/press-releases/"
     }
 
+    NEGATIVE_KEYWORDS = [
+        "award", "recognitions", "csr", "about us", "service", 
+        "dividend", "quarterly", "financial", "meeting", "board"
+    ]
+
     async def collect(self) -> List[MiningOpportunity]:
         opportunities = []
         for company_name, url in self.COMPANIES.items():
@@ -21,24 +26,26 @@ class CompanyCollector(BaseCollector):
                 response = requests.get(url, timeout=20)
                 soup = BeautifulSoup(response.text, "html.parser")
                 
-                # Simplified extraction for generic press release pages
-                # This could be refined per-company if the structure is very different.
-                # Usually look for <a> tags within a news/media block.
-                
-                # We'll look for mining-related keywords in the text
                 links = soup.find_all("a")
                 for link in links:
                     title = link.text.strip()
-                    if any(kw in title.lower() for kw in ["mining", "exploration", "drilling", "bid", "project", "award"]):
-                        # Found a mining-related announcement
+                    lower_title = title.lower()
+                    
+                    if not title:
+                        continue
+                        
+                    # Strict filtering against negative keywords
+                    if any(neg in lower_title for neg in self.NEGATIVE_KEYWORDS):
+                        continue
+                        
+                    if any(kw in lower_title for kw in ["mining", "exploration", "drilling", "bid", "project", "block", "contract"]):
+                        # Found a valid business opportunity
                         href = link.get("href", "")
                         if href and not href.startswith("http"):
-                            # Handle relative URLs
                             source_link = urljoin(url, href)
                         else:
                             source_link = href or url
                             
-                        # Fallback to today's date if not found easily
                         published_date = datetime.now().strftime("%Y-%m-%d")
                         
                         opportunities.append(MiningOpportunity(
@@ -47,7 +54,7 @@ class CompanyCollector(BaseCollector):
                             location="India",
                             state="India",
                             mineral_type="Minerals",
-                            project_type="Announcement",
+                            project_type="New Project",
                             status="Pending Approval",
                             date=published_date,
                             source=source_link

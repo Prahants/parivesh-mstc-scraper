@@ -1,90 +1,46 @@
 [
     {
-        "company_name": "Oil India",
-        "project_name": "Awards and Accolades",
+        "company_name": "JSW Steel",
+        "project_name": "JSW Steel to Develop Coking Coal Mining Project in Mozambique",
+        "location": "Mozambique",
+        "state": "International",
+        "mineral_type": "Coal",
+        "project_type": "New Project",
+        "status": "Announced",
+        "date": "2026-03-18",
+        "source": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTlA3cEtRVVFlTkYzVkQwMXItVFZLYm1lODR6OW9ybnB1eXlDSzFnUkhkWkFUSUNmdFIxWVk1OGM3M2E0NGFrQUc4LTBZdklQRVBDd2RPQ1ZONWVsaVJVMG1tdVpVOGQ0aDZ6TlhlcWRqcFVCekNFcHNJSi1kaHc4MzJwYXVvQWFXZUh4QlBhYTROb0p6UTVLbV9UWTl6TklSeDYzRjR3QUhrdkc4blNQYTNpSnk2NUhYUHJCc1pxaGlMcnU2dE9kQ20zN3NJd1pCdE5MVw?oc=5"
+    },
+    {
+        "company_name": "UCIL",
+        "project_name": "UCIL plans uranium mining plants in Rajasthan, Chhattisgarh; projects await clearances",
+        "location": "India",
+        "state": "Chhattisgarh",
+        "mineral_type": "Uranium",
+        "project_type": "Clearance",
+        "status": "Approved",
+        "date": "2026-03-18",
+        "source": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNWThuVnE4dWprcFNHUmE0UFR0aU5XeEFGYmpNMlhINllLaEJ3WnNpVFpfMjYwTjc0RVNPR21fVEotM045b0lhSHFpbmZISVVGWVlLcGp4cFdBdV9sOTJzbzNVNkZtbjJxYUhTUk5tWU42QmdiVllMZlZZOGVpbmtMMzdLa1lRbWU2cklNNE9nNUFYQVg3Nk9JZm1hTTVhczJ0WXdTN1ZrTjVlZU5yUzNFLTlxWDFxYU14VjlVMVFnMGtrRHNCcXdjMUlmU2NvVXFXNW95bkFvRmFabWJkMlhiS0lCMHRyQTVqU1ZZNDZReUk1VGItam9hcVRtV3RtaTBKVEdaZ25TVdIBjAJBVV95cUxPMnZDTXc4aGtaZEFYUWFud09jR3FJaHhCS01IbDRfS1pUQ0stamhaekp0UmpqdXNyc0tXR3NGZHhlZ2tDSTRnYlJ6eWZLRWhkYmJ0cEpwYWZOTmJ5VTROQlZHRXVVSHZlckJuOUhqbGtHaXBxZ2pWNnhnVDlaNlh5MC1kY29FQkF3b1J2MTRQM3U1VHpEcEpsYXhDakVXSWZpZUtHWktGZ1FOcGZMVngxRWV0MHRIUmFGc3VwLXItdXAxRnFkZEo2Ym9TVlZNMU9lSkh6bzJGQXR6RXRYaDdwbFR1MExrcE5sZjg5WDQtN012M3FBWXhsWE9keUhVSFEwREFULVpUZ29QcGFI?oc=5"
+    },
+    {
+        "company_name": "Ministry of Mines (India)",
+        "project_name": "India achieves record 200 mineral block auctions in FY 2025",
         "location": "India",
         "state": "India",
         "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
+        "project_type": "Auction",
+        "status": "Tender Open",
         "date": "2026-03-20",
-        "source": "https://www.oil-india.com/awards-accolades"
+        "source": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaUZhTkhwSno0M3F0NGktTGRQWWRSZm94cGRkX0t5Rl9LR2pkaUpGVkIyOWI0a3VSd3hydXJrU09FT3pNbWJoRGRxd0tIWlYydTcxMDY4YWpCSU0ySWg1Wi1JV3dtby1FNG0zY3RlN3I1LWlzdkEyMlBlbjNVMjNfYThkeW1hOUhHUU1iZzh6MkpWQQ?oc=5"
     },
     {
         "company_name": "Oil India",
-        "project_name": "CSR Projects",
+        "project_name": "Major Contracts And POs",
         "location": "India",
         "state": "India",
         "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.oil-india.com/csr-projects"
-    },
-    {
-        "company_name": "Oil India",
-        "project_name": "NOTICE INVITING PROPOSALS FOR SALE OF NON ASSOCIATED NATURAL GAS (DIROK GAS) THROUGH E-BIDDING - BLOCK:AAP-ON-94/1",
-        "location": "India",
-        "state": "India",
-        "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.oil-india.com/notice-inviting-proposals-sale-non-associated-natural-gas-dirok-gas-through-e-bidding-blockaap-941"
-    },
-    {
-        "company_name": "Hindustan Zinc",
-        "project_name": "Awards & Recognitions",
-        "location": "India",
-        "state": "India",
-        "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.hzlindia.com/about-us/awards-and-recognitions"
-    },
-    {
-        "company_name": "Hindustan Zinc",
-        "project_name": "Our Mining Operations",
-        "location": "India",
-        "state": "India",
-        "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.hzlindia.com/media/press-releases/"
-    },
-    {
-        "company_name": "Hindustan Zinc",
-        "project_name": "Strategic Mineral Exploration",
-        "location": "India",
-        "state": "India",
-        "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.hzlindia.com/media/press-releases/"
-    },
-    {
-        "company_name": "Hindustan Zinc",
-        "project_name": "Hindmental Exploration Services",
-        "location": "India",
-        "state": "India",
-        "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.hzlindia.com/what-we-do/hindmetal-exploration-services"
-    },
-    {
-        "company_name": "Hindustan Zinc",
-        "project_name": "CSR Awards",
-        "location": "India",
-        "state": "India",
-        "mineral_type": "Minerals",
-        "project_type": "Announcement",
-        "status": "Pending Approval",
-        "date": "2026-03-20",
-        "source": "https://www.hzlindia.com/csr/awards"
+        "project_type": "Contract",
+        "status": "Announced",
+        "date": "2026-03-21",
+        "source": "https://www.oil-india.com/major-contracts-pos"
     }
 ]

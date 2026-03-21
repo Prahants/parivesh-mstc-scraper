@@ -70,7 +70,7 @@ class PariveshCollector(BaseCollector):
                             location=location_state.strip(),
                             state=location_state.split(",")[-1].strip() if "," in location_state else location_state.strip(),
                             mineral_type="Minerals",
-                            project_type="Environmental Clearance",
+                            project_type="Clearance",
                             status="Pending Approval",
                             date=date_str or datetime.now().strftime("%Y-%m-%d"),
                             source=source_link

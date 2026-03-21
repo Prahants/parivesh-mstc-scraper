@@ -1,50 +1,63 @@
 import requests
+import xml.etree.ElementTree as ET
 from collectors.base import BaseCollector
 from models import MiningOpportunity
 from typing import List, Optional
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 
 class NewsCollector(BaseCollector):
-    # Using NewsAPI.org as example
-    BASE_URL = "https://newsapi.org/v2/everything"
+    # Using Google News RSS
+    BASE_URL = "https://news.google.com/rss/search"
 
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key
+        # API Key no longer strictly required
         self.queries = [
             "mining project India",
+            "mining contract India",
             "mining auction India",
-            "environmental clearance mining"
+            "environmental clearance mining India"
         ]
 
     async def collect(self) -> List[MiningOpportunity]:
         opportunities = []
-        if not self.api_key:
-            print("NewsAPI Key not provided. Skipping NewsCollector.")
-            return opportunities
 
         for query in self.queries:
             try:
                 params = {
                     "q": query,
-                    "apiKey": self.api_key,
-                    "language": "en",
-                    "sortBy": "publishedAt"
+                    "hl": "en-IN",
+                    "gl": "IN",
+                    "ceid": "IN:en"
                 }
                 response = requests.get(self.BASE_URL, params=params, timeout=10)
-                data = response.json()
+                if response.status_code == 200:
+                    root = ET.fromstring(response.content)
+                    
+                    for item in root.findall(".//item"):
+                        title = item.findtext("title") or ""
+                        link = item.findtext("link") or ""
+                        pub_date_str = item.findtext("pubDate") or ""
+                        source_tag = item.find("source")
+                        source_name = source_tag.text if source_tag is not None else "Google News"
+                        
+                        # Try to parse date format: 'Fri, 20 Mar 2026 12:00:00 GMT'
+                        try:
+                            pub_date = parsedate_to_datetime(pub_date_str)
+                            date_str = pub_date.strftime("%Y-%m-%d")
+                        except Exception:
+                            date_str = datetime.now().strftime("%Y-%m-%d")
 
-                if data.get("status") == "ok":
-                    for article in data.get("articles", []):
                         opportunities.append(MiningOpportunity(
-                            company_name=article.get("author") or "Various",
-                            project_name=article.get("title", ""),
-                            location="India", # Based on query
+                            company_name=source_name,
+                            project_name=title,
+                            location="India",
                             state="All India",
                             mineral_type="Minerals", 
-                            project_type="Mining Announcement",
+                            project_type="New Project",
                             status="Pending Approval",
-                            date=article.get("publishedAt", "").split("T")[0],
-                            source=article.get("url", "")
+                            date=date_str,
+                            source=link
                         ))
             except Exception as e:
                 print(f"Error in NewsCollector with query '{query}': {e}")

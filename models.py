@@ -8,7 +8,7 @@ class MiningOpportunity(BaseModel):
     location: str = Field(..., description="Detailed location (district/area)")
     state: str = Field(..., description="State of the project")
     mineral_type: Optional[str] = Field(None, description="Type of mineral (e.g., Coal, Iron Ore)")
-    project_type: str = Field(..., description="Type of activity (exploration, drilling, mining, etc.)")
+    project_type: str = Field(..., description="Type of activity (New Project / Auction / Contract / Clearance)")
     status: str = Field("Pending Approval", description="Current status of the opportunity")
     date: str = Field(..., description="Date of the announcement or clearance")
     source: str = Field(..., description="Original source link")

@@ -2,21 +2,22 @@
 
 An AI-powered discovery engine designed to automate the identification of new mining-related opportunities in India. 
 
-🎯 **Objective**: Continuously monitor multiple online sources to find mining projects, auctions, and tenders, extracting structured data for sales processing.
+🎯 **Objective**: Continuously monitor multiple online sources to find mining projects, auctions, and tenders, extracting structured data, and aggressively validating it to produce clean, business-ready sales leads.
 
 ## 🔍 Data Sources
 
-1.  **PARIVESH Portal**: Extracts Environmental Clearances (EC) for mining projects.
-2.  **MSTC Portal**: Monitors e-Auctions and tenders for minerals and coal.
-3.  **News APIs**: Fetches recent mining news using NewsAPI or GNews.
-4.  **Company Portals**: Scrapes press releases from major firms like **ONGC**, **Oil India**, and **Hindustan Zinc**.
+1. **PARIVESH Portal**: Extracts Environmental Clearances (EC) for mining projects.
+2. **MSTC Portal**: Monitors e-Auctions and tenders for minerals and coal.
+3. **Google News RSS**: Fetches recent mining news (No API Key Required).
+4. **Company Portals**: Scrapes press releases from major firms like **ONGC**, **Oil India**, and **Hindustan Zinc**.
 
 ## ⚙️ Features
 
-- **Automated Scraping**: Uses Playwright for dynamic JS-rendered sites (PARIVESH) and BeautifulSoup for static pages.
-- **Intelligent Processing**: Filters specifically for mining-related keywords and removes duplicates.
-- **Structured Data**: Normalizes all findings into a clean JSON format.
-- **Workflow Ready**: Marks all new discoveries as "Pending Approval".
+- **Automated Scraping**: Uses Playwright for dynamic JS-rendered sites (PARIVESH) and BeautifulSoup for static pages and RSS feeds.
+- **Intelligent Processing**: Filters specifically for mining-related keywords and suppresses noise (like CSR, Awards).
+- **Advanced Refiner Agent (`refiner.py`)**: Cleans titles, strictly deduplicates entries via semantic similarity, infers accurate locations ("International", "Chhattisgarh") and missing company names ("Ministry of Mines (India)"), and caps outputs to 4-8 premium actionable leads.
+- **Structured Data**: Normalizes all findings into a pristine, strict JSON format.
+- **Workflow Ready**: Marks all new discoveries as "Pending Approval" or dynamic status based on actionability.
 
 ## 🚀 Getting Started
 
@@ -47,37 +48,36 @@ An AI-powered discovery engine designed to automate the identification of new mi
 
 ### Usage
 
-Run the discovery engine:
+Run the discovery engine to scrape opportunities:
 ```bash
 python3 discovery_engine.py
 ```
 
-**Optional: Use NewsAPI**
-To include news results, provide your API key:
+Then, run the advanced refinement agent to clean, filter, and validate the dataset:
 ```bash
-python3 discovery_engine.py --news-key YOUR_API_KEY
+python3 refiner.py
 ```
 
 ## 📦 Output Format (JSON)
 
-Discovered opportunities are saved in `opportunities.json` in the following format:
+Refined opportunities are saved in `opportunities.json` in the following strict format:
 
 ```json
 {
-  "company_name": "Hindustan Zinc",
-  "project_name": "Our Mining Operations",
-  "location": "India",
-  "state": "India",
-  "mineral_type": "Minerals",
-  "project_type": "Announcement",
-  "status": "Pending Approval",
-  "date": "2026-03-20",
-  "source": "https://www.hzlindia.com/media/press-releases/"
+  "company_name": "JSW Steel",
+  "project_name": "JSW Steel to Develop Coking Coal Mining Project in Mozambique",
+  "location": "Mozambique",
+  "state": "International",
+  "mineral_type": "Coal",
+  "project_type": "New Project",
+  "status": "Announced",
+  "date": "2026-03-18",
+  "source": "https://news.google.com/..."
 }
 ```
 
 ## 🚨 Control Step
-All opportunities are automatically marked as **"Pending Approval"**. No automated sales actions are taken without manual verification in the sales pipeline.
+All opportunities are actively categorized with an actionable status (e.g., **"Announced"**, **"Approved"**, **"Tender Open"**) but ultimately serve as validated business leads. No automated sales actions are taken without manual verification in the CRM pipeline.
 
 ---
 *Created for automated mining opportunity discovery and early-stage sales workflows.*
