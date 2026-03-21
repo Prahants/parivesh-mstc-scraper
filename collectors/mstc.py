@@ -10,6 +10,8 @@ class MstcCollector(BaseCollector):
     URLS = [
         "https://www.mstcindia.co.in/auctionhome/auction_home.jsp",
         "https://www.mstcecommerce.com/auctionhome/aucsearch/search.jsp"
+        
+
     ]
 
     async def collect(self) -> List[MiningOpportunity]:
@@ -23,15 +25,12 @@ class MstcCollector(BaseCollector):
                 response = requests.get(url, headers=headers, timeout=30)
                 soup = BeautifulSoup(response.text, "html.parser")
                 
-                # Looking for links with mining keywords
-                # MSTC lists auctions in various tables or marquee blocks
                 links = soup.find_all("a")
                 for link in links:
                     title = link.text.strip()
                     if not title: continue
                     
                     if any(keyword in title.lower() for keyword in ["mining", "mineral", "coal", "ore", "mine", "bauxite", "iron"]):
-                        # Found a mining-related auction
                         href = link.get("href", "")
                         source_link = href if href.startswith("http") else f"https://www.mstcecommerce.com{href}"
                         

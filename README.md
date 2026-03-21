@@ -93,6 +93,29 @@ npm run dev
 
 `npm run build` runs `scripts/copy-opportunities.mjs` so `web/dist/opportunities.json` stays in sync with the repo root for `npm run preview`.
 
+## Automation (scraper -> website)
+
+Use `automation.py` to run the full pipeline repeatedly:
+
+```bash
+python automation.py --every-minutes 60
+```
+
+What it does each cycle:
+- runs `discovery_engine.py`
+- runs `refiner.py`
+- copies fresh `opportunities.json` to `web/dist/opportunities.json` (if `web/dist` exists)
+
+Useful flags:
+
+```bash
+python automation.py --run-once
+python automation.py --every-minutes 30
+python automation.py --every-minutes 60 --news-key YOUR_KEY
+```
+
+For live UI updates, the React app now refetches `opportunities.json` every 2 minutes.
+
 ## 🚨 Control Step
 All opportunities are actively categorized with an actionable status (e.g., **"Announced"**, **"Approved"**, **"Tender Open"**) but ultimately serve as validated business leads. No automated sales actions are taken without manual verification in the CRM pipeline.
 

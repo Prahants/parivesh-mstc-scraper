@@ -216,11 +216,12 @@
       100deg,
       rgba(5, 8, 15, 0.94) 0%,
       rgba(5, 8, 15, 0.72) 38%,
-      rgba(5, 8, 15, 0.45) 100%
+      rgba(48, 48, 48, 0.897) 100%
     ),
-    url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=2400&q=80');
+    url('https://images.unsplash.com/photo-1587919968590-fbc98cea6c9a?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    
   background-size: cover;
-  background-position: center;
+  background-position: center 62%;
   overflow: hidden;
 }
 

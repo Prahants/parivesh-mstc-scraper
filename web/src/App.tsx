@@ -11,24 +11,37 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [navOpen, setNavOpen] = useState(false)
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    ;(async () => {
+    const loadData = async (initialLoad = false) => {
       try {
+        if (initialLoad) setLoading(true)
         const res = await fetch('/opportunities.json')
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const data = (await res.json()) as MiningOpportunity[]
-        if (!cancelled) setItems(Array.isArray(data) ? data : [])
+        if (!cancelled) {
+          setItems(Array.isArray(data) ? data : [])
+          setLastUpdated(new Date().toLocaleTimeString())
+          setError(null)
+        }
       } catch (e) {
         if (!cancelled)
           setError(e instanceof Error ? e.message : 'Failed to load data')
       } finally {
-        if (!cancelled) setLoading(false)
+        if (!cancelled && initialLoad) setLoading(false)
       }
-    })()
+    }
+
+    void loadData(true)
+    const intervalId = window.setInterval(() => {
+      void loadData(false)
+    }, 2 * 60 * 1000)
+
     return () => {
       cancelled = true
+      window.clearInterval(intervalId)
     }
   }, [])
 
@@ -199,6 +212,9 @@ export default function App() {
                 Headlines from your pipeline; each card opens the original
                 source.
               </p>
+              {lastUpdated ? (
+                <p className="news-sub">Auto refresh every 2 min · Updated at {lastUpdated}</p>
+              ) : null}
             </div>
 
             {loading && <p className="news-status">Loading signals…</p>}
@@ -259,10 +275,10 @@ export default function App() {
         </section>
 
         <footer id="contact" className="footer">
-          <p>
+          <a >
             <strong>Earth</strong> · Mining intelligence dashboard · Data from{' '}
-            <code>opportunities.json</code>
-          </p>
+            <p>Pekkabo</p>
+          </a>
         </footer>
       </main>
     </div>
